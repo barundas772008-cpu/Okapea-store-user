@@ -5,21 +5,23 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="icon" type="image/png" href="./uploads/1796935185710-75d6a3.png">
-  <link rel="apple-touch-icon" href="./uploads/1796935185710-75d6a3.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;16&#39; fill=&#39;%23FF5722&#39;/%3E%3Cpath d=&#39;M18 24h28l-3 24H21l-3-24Z&#39; fill=&#39;%23fff&#39;/%3E%3Cpath d=&#39;M25 24v-4a7 7 0 0 1 14 0v4&#39; fill=&#39;none&#39; stroke=&#39;%23fff&#39; stroke-width=&#39;4&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;16&#39; fill=&#39;%23FF5722&#39;/%3E%3Cpath d=&#39;M18 24h28l-3 24H21l-3-24Z&#39; fill=&#39;%23fff&#39;/%3E%3Cpath d=&#39;M25 24v-4a7 7 0 0 1 14 0v4&#39; fill=&#39;none&#39; stroke=&#39;%23fff&#39; stroke-width=&#39;4&#39; stroke-linecap=&#39;round&#39;/%3E%3C/svg%3E">
   <title>Okapea — Fast Mobile Shopping</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="6a398b2c1ba6b1ca===
+  <style data-stitch-css-vh="108fca8415c138fe===
     :root {
-      --bg: #FFFFFF;
+      --bg: #F8FAFC;
       --surface: #FFFFFF;
       --surface-muted: #F8FAFC;
       --surface-subtle: #F3F4F6;
-      --primary: #FF5722;
-      --primary-hover: #E64A19;
-      --primary-soft: #FFF3EE;
+      --charcoal: #111827;
+      --charcoal-soft: #1F2937;
+      --primary: #FF5A1F;
+      --primary-hover: #E04810;
+      --primary-soft: #FFF1EB;
       --text: #111827;
       --text-secondary: #4B5563;
       --text-muted: #6B7280;
@@ -31,9 +33,9 @@
       --warning-soft: #FEF3C7;
       --danger: #DC2626;
       --danger-soft: #FEF2F2;
-      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
       --shadow-card: 0 2px 8px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-float: 0 12px 32px rgba(17, 24, 39, 0.14);
+      --shadow-float: 0 12px 32px rgba(17, 24, 39, 0.16);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 18px;
@@ -91,13 +93,14 @@
       display: none !important;
     }
 
-    /* Header */
+    /* Header — High-contrast Charcoal/Black with Orange &amp; White accents */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border-light);
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-bottom: 1px solid #27272A;
       box-shadow: var(--shadow-sm);
     }
 
@@ -114,7 +117,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand {
@@ -122,7 +132,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: var(--text);
+      color: #FFFFFF;
       flex-shrink: 0;
     }
 
@@ -134,20 +144,47 @@
       color: #FFFFFF;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 10px rgba(255, 87, 34, 0.28);
+      box-shadow: 0 4px 12px rgba(255, 90, 31, 0.35);
     }
 
     .brand-name {
       font-family: &#39;Plus Jakarta Sans&#39;, sans-serif;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: -0.02em;
+    }
+
+    .pincode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      background: #27272A;
+      border: 1px solid #3F3F46;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pincode-pill:hover {
+      border-color: var(--primary);
+      background: #3F3F46;
+    }
+
+    .pincode-pill-dot {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .desktop-nav-btn {
@@ -158,39 +195,40 @@
       border-radius: var(--radius-full);
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
+      color: #E4E4E7;
+      background: #27272A;
       transition: background-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
 
     .desktop-nav-btn:hover,
     .desktop-nav-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
     }
 
     .header-user-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px 5px 5px;
+      padding: 4px 10px 4px 4px;
       border-radius: var(--radius-full);
-      background: var(--surface-subtle);
-      font-size: 12.5px;
+      background: #27272A;
+      border: 1px solid #3F3F46;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text);
-      transition: background-color 0.15s ease;
+      color: #FFFFFF;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .header-user-chip:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
+      border-color: var(--primary);
+      background: #3F3F46;
     }
 
     .avatar-dot {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: var(--radius-full);
       background: var(--primary);
       color: #FFFFFF;
@@ -202,19 +240,20 @@
 
     .cart-icon-btn {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: var(--radius-full);
-      background: var(--surface-subtle);
+      background: #27272A;
+      border: 1px solid #3F3F46;
       display: grid;
       place-items: center;
-      color: var(--text);
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      color: #FFFFFF;
+      transition: border-color 0.15s ease, transform 0.15s ease;
       flex-shrink: 0;
     }
 
     .cart-icon-btn:hover {
-      background: var(--primary-soft);
+      border-color: var(--primary);
       color: var(--primary);
     }
 
@@ -224,8 +263,8 @@
 
     .cart-badge {
       position: absolute;
-      top: -2px;
-      right: -2px;
+      top: -3px;
+      right: -3px;
       min-width: 19px;
       height: 19px;
       padding: 0 5px;
@@ -237,11 +276,125 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #FFFFFF;
+      border: 2px solid var(--charcoal);
     }
 
     .cart-badge.is-empty {
       display: none;
+    }
+
+    /* Product card seller, stock &amp; inline stepper */
+    .product-seller-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stock-in-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(17, 24, 39, 0.86);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.01em;
+    }
+
+    .stock-in-tag.low {
+      background: var(--warning);
+      color: #FFFFFF;
+    }
+
+    .card-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      height: 32px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-qty-btn {
+      width: 26px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      transition: background-color 0.12s ease;
+    }
+
+    .card-qty-btn:hover {
+      background: var(--primary);
+    }
+
+    .card-qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Pincode Modal */
+    .pincode-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .pincode-modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .pincode-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pin-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pin-preset-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pin-preset-btn.active {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-color: var(--charcoal);
     }
 
     /* Search bar */
@@ -1715,13 +1868,13 @@
       inset: 0;
       z-index: 110;
       background: #F8FAFC;
-      display: none;
+      display: flex;
       flex-direction: column;
       overflow-y: auto;
     }
 
-    .auth-gate-overlay.open {
-      display: flex;
+    .auth-gate-overlay.hidden {
+      display: none;
     }
 
     .auth-gate-banner {
@@ -1791,13 +1944,15 @@
     }
   ">
     :root {
-      --bg: #FFFFFF;
+      --bg: #F8FAFC;
       --surface: #FFFFFF;
       --surface-muted: #F8FAFC;
       --surface-subtle: #F3F4F6;
-      --primary: #FF5722;
-      --primary-hover: #E64A19;
-      --primary-soft: #FFF3EE;
+      --charcoal: #111827;
+      --charcoal-soft: #1F2937;
+      --primary: #FF5A1F;
+      --primary-hover: #E04810;
+      --primary-soft: #FFF1EB;
       --text: #111827;
       --text-secondary: #4B5563;
       --text-muted: #6B7280;
@@ -1809,9 +1964,9 @@
       --warning-soft: #FEF3C7;
       --danger: #DC2626;
       --danger-soft: #FEF2F2;
-      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
       --shadow-card: 0 2px 8px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-float: 0 12px 32px rgba(17, 24, 39, 0.14);
+      --shadow-float: 0 12px 32px rgba(17, 24, 39, 0.16);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 18px;
@@ -1869,13 +2024,14 @@
       display: none !important;
     }
 
-    /* Header */
+    /* Header — High-contrast Charcoal/Black with Orange & White accents */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border-light);
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-bottom: 1px solid #27272A;
       box-shadow: var(--shadow-sm);
     }
 
@@ -1892,7 +2048,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand {
@@ -1900,7 +2063,7 @@
       align-items: center;
       gap: 8px;
       text-decoration: none;
-      color: var(--text);
+      color: #FFFFFF;
       flex-shrink: 0;
     }
 
@@ -1912,20 +2075,47 @@
       color: #FFFFFF;
       display: grid;
       place-items: center;
-      box-shadow: 0 4px 10px rgba(255, 87, 34, 0.28);
+      box-shadow: 0 4px 12px rgba(255, 90, 31, 0.35);
     }
 
     .brand-name {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: -0.02em;
+    }
+
+    .pincode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      background: #27272A;
+      border: 1px solid #3F3F46;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pincode-pill:hover {
+      border-color: var(--primary);
+      background: #3F3F46;
+    }
+
+    .pincode-pill-dot {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .desktop-nav-btn {
@@ -1936,39 +2126,40 @@
       border-radius: var(--radius-full);
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--surface-subtle);
+      color: #E4E4E7;
+      background: #27272A;
       transition: background-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
     }
 
     .desktop-nav-btn:hover,
     .desktop-nav-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
     }
 
     .header-user-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px 5px 5px;
+      padding: 4px 10px 4px 4px;
       border-radius: var(--radius-full);
-      background: var(--surface-subtle);
-      font-size: 12.5px;
+      background: #27272A;
+      border: 1px solid #3F3F46;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text);
-      transition: background-color 0.15s ease;
+      color: #FFFFFF;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .header-user-chip:hover {
-      background: var(--primary-soft);
-      color: var(--primary);
+      border-color: var(--primary);
+      background: #3F3F46;
     }
 
     .avatar-dot {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: var(--radius-full);
       background: var(--primary);
       color: #FFFFFF;
@@ -1980,19 +2171,20 @@
 
     .cart-icon-btn {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: var(--radius-full);
-      background: var(--surface-subtle);
+      background: #27272A;
+      border: 1px solid #3F3F46;
       display: grid;
       place-items: center;
-      color: var(--text);
-      transition: background-color 0.15s ease, transform 0.15s ease;
+      color: #FFFFFF;
+      transition: border-color 0.15s ease, transform 0.15s ease;
       flex-shrink: 0;
     }
 
     .cart-icon-btn:hover {
-      background: var(--primary-soft);
+      border-color: var(--primary);
       color: var(--primary);
     }
 
@@ -2002,8 +2194,8 @@
 
     .cart-badge {
       position: absolute;
-      top: -2px;
-      right: -2px;
+      top: -3px;
+      right: -3px;
       min-width: 19px;
       height: 19px;
       padding: 0 5px;
@@ -2015,11 +2207,125 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #FFFFFF;
+      border: 2px solid var(--charcoal);
     }
 
     .cart-badge.is-empty {
       display: none;
+    }
+
+    /* Product card seller, stock & inline stepper */
+    .product-seller-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stock-in-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(17, 24, 39, 0.86);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.01em;
+    }
+
+    .stock-in-tag.low {
+      background: var(--warning);
+      color: #FFFFFF;
+    }
+
+    .card-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      height: 32px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-qty-btn {
+      width: 26px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      transition: background-color 0.12s ease;
+    }
+
+    .card-qty-btn:hover {
+      background: var(--primary);
+    }
+
+    .card-qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Pincode Modal */
+    .pincode-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .pincode-modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .pincode-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pin-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pin-preset-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pin-preset-btn.active {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border-color: var(--charcoal);
     }
 
     /* Search bar */
@@ -3493,13 +3799,13 @@
       inset: 0;
       z-index: 110;
       background: #F8FAFC;
-      display: none;
+      display: flex;
       flex-direction: column;
       overflow-y: auto;
     }
 
-    .auth-gate-overlay.open {
-      display: flex;
+    .auth-gate-overlay.hidden {
+      display: none;
     }
 
     .auth-gate-banner {
@@ -3573,15 +3879,19 @@
 
   <!-- 1. Flipkart-style Branded Splash Screen -->
   <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
-    <div class="splash-logo-box" style="border-radius: 52px; overflow: hidden;">
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFfgKBx5esX6ibAks7fof8-xGblb7g3AFUJ9jMoDMlQiXqHfGyBBXXRmK6z3h1IUxMT2jjbR2omVTL9TrhigG7zimv5fzLNJaAazA4R8G1x6lwF6N5gKZJbE7b0_3dgj8XGk7fwV9oss_AngYmwifRW6jf1uiLgUXU-4LhwTKc57jlpZBKx9W05a_-0D9hKoEHIvh8YgZU_t7CA2z815xeZd-SQWihoR0YkWLxf6z-F_u5ijk7sJd6GQ" onerror="this.onerror=null;this.src=IMAGE_FALLBACK_SVG;" alt="Okapea Logo" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); display: block;" data-stitch-original-src="1f44851a09fda126===./uploads/1796935185710-75d6a3.png">
+    <div class="splash-logo-box" style="border-radius: 52px; overflow: hidden; background: #FFFFFF; display: grid; place-items: center;">
+      <svg width="116" height="116" viewBox="0 0 64 64" aria-label="Okapea Logo">
+        <rect width="64" height="64" rx="16" fill="#FF5722"></rect>
+        <path d="M18 24h28l-3 24H21l-3-24Z" fill="#FFFFFF"></path>
+        <path d="M25 24v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path>
+      </svg>
     </div>
     <div style="font-size: 14.5px; opacity: 0.94; font-weight: 600; margin-top: 4px;">Fast Local Shopping • UPI &amp; COD</div>
     <div class="splash-loader"><span></span></div>
   </div>
 
   <!-- 2. Flipkart-style Login / Sign Up Gate (Mobile OTP, Email OTP, Google) -->
-  <div id="authGateOverlay" class="auth-gate-overlay" role="dialog" aria-modal="true" aria-label="Sign in to Okapea">
+  <div id="authGateOverlay" class="auth-gate-overlay hidden" role="dialog" aria-modal="true" aria-label="Sign in to Okapea">
     <div class="auth-gate-banner">
       <div>
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
@@ -3644,12 +3954,29 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-top">
-        <a href="#top" class="brand" onclick="switchView(&#39;shop&#39;); return false;">
-          <span class="brand-mark" aria-hidden="true" style="overflow: hidden; padding: 0;">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFfgKBx5esX6ibAks7fof8-xGblb7g3AFUJ9jMoDMlQiXqHfGyBBXXRmK6z3h1IUxMT2jjbR2omVTL9TrhigG7zimv5fzLNJaAazA4R8G1x6lwF6N5gKZJbE7b0_3dgj8XGk7fwV9oss_AngYmwifRW6jf1uiLgUXU-4LhwTKc57jlpZBKx9W05a_-0D9hKoEHIvh8YgZU_t7CA2z815xeZd-SQWihoR0YkWLxf6z-F_u5ijk7sJd6GQ" onerror="this.onerror=null;this.src=IMAGE_FALLBACK_SVG;" alt style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.24); display: block;" data-stitch-original-src="1f44851a09fda126===./uploads/1796935185710-75d6a3.png">
-          </span>
-          <span class="brand-name">Okapea</span>
-        </a>
+        <div class="brand-group">
+          <a href="#top" class="brand" onclick="switchView(&#39;shop&#39;); return false;">
+            <span class="brand-mark" aria-hidden="true" style="overflow: hidden; padding: 0;">
+              <svg width="34" height="34" viewBox="0 0 64 64" style="display: block;">
+                <rect width="64" height="64" rx="16" fill="#FF5A1F"></rect>
+                <path d="M18 24h28l-3 24H21l-3-24Z" fill="#111827"></path>
+                <path d="M25 24v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="brand-name">OKAPEA</span>
+          </a>
+
+          <button type="button" id="headerPincodeBtn" class="pincode-pill tabular" onclick="openPincodeModal()" aria-label="Change delivery pincode">
+            <span class="pincode-pill-dot" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </span>
+            <span id="headerPincodeLabel">721517</span>
+            <span style="font-size: 10px; opacity: 0.75;">▾</span>
+          </button>
+        </div>
 
         <div class="header-actions">
           <button type="button" id="deskShopBtn" class="desktop-nav-btn active" onclick="switchView(&#39;shop&#39;)">Shop</button>
@@ -3872,32 +4199,130 @@
     </div>
   </aside>
 
+  <!-- Pincode Switcher Modal -->
+  <div id="pincodeModal" class="pincode-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Change delivery pincode">
+    <div class="pincode-modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <h3 style="font-family: &#39;Plus Jakarta Sans&#39;, sans-serif; font-size: 16px; font-weight: 800; color: var(--text);">Delivery Location</h3>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Switch pincode to filter local sellers &amp; delivery fees</p>
+        </div>
+        <button type="button" class="icon-close-btn" onclick="closePincodeModal()" aria-label="Close pincode modal">✕</button>
+      </div>
+      <div class="pin-preset-row">
+        <button type="button" class="pin-preset-btn" onclick="applyPincode(&#39;721517&#39;)">721517 (Default)</button>
+        <button type="button" class="pin-preset-btn" onclick="applyPincode(&#39;700001&#39;)">700001</button>
+        <button type="button" class="pin-preset-btn" onclick="applyPincode(&#39;110001&#39;)">110001</button>
+      </div>
+      <form onsubmit="handlePincodeForm(event)" style="display: flex; gap: 8px;">
+        <input id="pincodeInput" type="tel" maxlength="6" inputmode="numeric" class="form-input tabular" placeholder="Enter 6-digit pincode" required>
+        <button type="submit" class="btn-primary" style="width: auto; padding: 0 18px; white-space: nowrap;">Apply</button>
+      </form>
+      <div id="pincodeError" class="form-error"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script data-stitch-original-script="6bfa28dfc9f14212===./images/prod_sneakers.jpg|||7778f817461a0f2c===./images/prod_earbuds.jpg|||ddf1d0cde442f0a1===./images/prod_kettle.jpg|||9f24a04f4dda35b7===./images/prod_coffee.jpg|||c409e6c4f5a20c0e===./images/prod_backpack.jpg|||9573f7c730c39dd7===./images/prod_watch.jpg|||9ea22f81c91abd47===./images/prod_cotton_tee.jpg|||f992ad6b26046829===./images/prod_bottle.jpg|||6bfa28dfc9f14212===./images/prod_sneakers.jpg|||7778f817461a0f2c===./images/prod_earbuds.jpg|||ddf1d0cde442f0a1===./images/prod_kettle.jpg|||9f24a04f4dda35b7===./images/prod_coffee.jpg|||c409e6c4f5a20c0e===./images/prod_backpack.jpg|||9573f7c730c39dd7===./images/prod_watch.jpg|||9ea22f81c91abd47===./images/prod_cotton_tee.jpg|||f992ad6b26046829===./images/prod_bottle.jpg|||6bfa28dfc9f14212===./images/prod_sneakers.jpg|||7778f817461a0f2c===./images/prod_earbuds.jpg|||ddf1d0cde442f0a1===./images/prod_kettle.jpg|||c409e6c4f5a20c0e===./images/prod_backpack.jpg|||6bfa28dfc9f14212===./images/prod_sneakers.jpg|||6bfa28dfc9f14212===./images/prod_sneakers.jpg">
+  <script>
     const OKAPEA_CONFIG = {
       API_BASE: "https://okapea-api.barundas772008.workers.dev",
       WORKER_API_URL: "https://okapea-api.barundas772008.workers.dev",
       SUPABASE_URL: "https://rvtxmsfokspsltkouczi.supabase.co",
       SUPABASE_ANON_KEY: "sb_publishable_71kK6HOqC12czjYaMfRtXA_f5_HVWmY",
       ADMIN_EMAIL: "barundas772008@gmail.com",
-      ADMIN_PHONE: "9239676119"
+      ADMIN_PHONE: "9239676119",
+      DEFAULT_PINCODE: "721517"
     };
     const API_BASE_URL = OKAPEA_CONFIG.WORKER_API_URL;
     const RAZORPAY_KEY_ID = "YOUR_RAZORPAY_KEY_ID";
     const PAGE_LIMIT = 20;
 
-    const IMAGE_FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" rx="24" fill="#FFF3EE"/><path d="M76 92h88l-8 76H84l-8-76Z" fill="#FF5722" opacity="0.18" stroke="#FF5722" stroke-width="6" stroke-linejoin="round"/><path d="M98 92V78a22 22 0 0 1 44 0v14" fill="none" stroke="#FF5722" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="130" r="16" fill="none" stroke="#111827" stroke-width="5"/></svg>`
-    );
+    function makeCategoryImage(category) {
+      const palette = {
+        "Fashion": ["#FFF1EB", "#FF5A1F", "FASHION"],
+        "Electronics": ["#EFF6FF", "#2563EB", "TECH"],
+        "Home": ["#FEF3C7", "#D97706", "HOME"],
+        "Daily Needs": ["#ECFDF5", "#059669", "DAILY"],
+        "Accessories": ["#F3E8FF", "#7C3AED", "GEAR"]
+      };
+      const [bg, fg, tag] = palette[category] || ["#FFF1EB", "#FF5A1F", "OKAPEA"];
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" rx="24" fill="${bg}"/><path d="M76 92h88l-8 76H84l-8-76Z" fill="${fg}" opacity="0.18" stroke="${fg}" stroke-width="6" stroke-linejoin="round"/><path d="M98 92V78a22 22 0 0 1 44 0v14" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/><text x="120" y="206" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="800" fill="${fg}">${tag}</text></svg>`
+      );
+    }
+
+    const IMAGE_FALLBACK_SVG = makeCategoryImage("Fashion");
+
+    function normalizeProduct(raw) {
+      if (!raw || typeof raw !== "object") return raw;
+      const category = raw.category || "General";
+      return {
+        ...raw,
+        id: String(raw.id || raw.product_id || ""),
+        title: raw.title || raw.name || "Okapea Product",
+        category,
+        price: Number(raw.price || 0),
+        mrp: Number(raw.mrp || raw.price || 0),
+        stock: typeof raw.stock === "number" ? raw.stock : Number(raw.stock ?? 25),
+        rating: Number(raw.rating || 4.6),
+        storeName: raw.storeName || raw.store_name || "Okapea Central Hub",
+        storeAddress: raw.storeAddress || raw.store_address || "12 Main Market Road",
+        storePincode: String(raw.storePincode || raw.store_pincode || OKAPEA_CONFIG.DEFAULT_PINCODE),
+        image: raw.image || makeCategoryImage(category)
+      };
+    }
+
+    function normalizeOrder(raw) {
+      if (!raw || typeof raw !== "object") return raw;
+      let parsedItems = raw.items || raw.items_json || [];
+      if (typeof parsedItems === "string") {
+        try { parsedItems = JSON.parse(parsedItems); } catch (e) { parsedItems = []; }
+      }
+      if (!Array.isArray(parsedItems)) parsedItems = [];
+      const items = parsedItems.map((it) => ({
+        ...it,
+        id: it.id || it.product_id,
+        title: it.title || it.name || "Item",
+        qty: Number(it.qty || it.quantity || 1),
+        price: Number(it.price || 0),
+        storeName: it.storeName || it.store_name || "Okapea Hub",
+        storeAddress: it.storeAddress || it.store_address || "",
+        storePincode: String(it.storePincode || it.store_pincode || OKAPEA_CONFIG.DEFAULT_PINCODE)
+      }));
+      const orderedAt = raw.orderedAt || raw.ordered_at || raw.date || "";
+      const deliveredAt = raw.deliveredAt || raw.delivered_at || null;
+      return {
+        ...raw,
+        orderId: raw.orderId || raw.order_id || raw.id || "",
+        name: raw.name || raw.customer_name || "Customer",
+        phone: String(raw.phone || ""),
+        pincode: String(raw.pincode || OKAPEA_CONFIG.DEFAULT_PINCODE),
+        address: raw.address || "",
+        status: raw.status || "Pending",
+        claimedBy: raw.claimedBy ?? raw.claimed_by ?? null,
+        deliveryOtp: raw.deliveryOtp ?? raw.delivery_otp ?? null,
+        otpVerified: Boolean(raw.otpVerified ?? raw.otp_verified ?? false),
+        deliveryCharge: Number(raw.deliveryCharge ?? raw.delivery_charge ?? 0),
+        distanceKm: Number(raw.distanceKm ?? raw.distance_km ?? 1),
+        freeAreaMatch: Boolean(raw.freeAreaMatch ?? raw.free_area_match ?? false),
+        paymentMethod: raw.paymentMethod || raw.payment_method || "COD",
+        paymentStatus: raw.paymentStatus || raw.payment_status || "COD Pending",
+        orderedAt,
+        date: raw.date || orderedAt,
+        deliveredAt,
+        updatedAt: raw.updatedAt || raw.updated_at || deliveredAt || orderedAt,
+        items
+      };
+    }
 
     function generateOrderId() {
       const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
       return `ORD-${Date.now()}-${rand}`;
     }
 
-    // [BACKEND HOOK] Async service wrappers: attempt Worker/Supabase REST first, fall back to localStorage + BroadcastChannel
+    // [BACKEND HOOK] Async service wrappers: Worker API + Supabase Auth/Session first, graceful offline fallback
     const OkapeaService = {
       async loadProducts(params) {
         if (navigator.onLine && OKAPEA_CONFIG.WORKER_API_URL) {
@@ -3909,53 +4334,135 @@
       async saveOrder(payload) {
         try {
           if (navigator.onLine && OKAPEA_CONFIG.WORKER_API_URL) {
+            const headers = { "Content-Type": "application/json" };
+            if (state.session && state.session.access_token) {
+              headers["Authorization"] = `Bearer ${state.session.access_token}`;
+            }
             const res = await fetch(`${OKAPEA_CONFIG.WORKER_API_URL}/order`, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers,
               body: JSON.stringify(payload)
             });
             if (res.ok) {
               const data = await res.json();
-              return data.orderId || data.id || data.order_id || generateOrderId();
+              return data.orderId || data.id || data.order_id || payload.orderId || generateOrderId();
             }
           }
         } catch (e) {}
-        return generateOrderId();
+        return payload.orderId || generateOrderId();
       },
       async trackOrder(orderId, phone) {
         try {
           if (navigator.onLine && OKAPEA_CONFIG.WORKER_API_URL) {
-            const params = new URLSearchParams({ orderId, phone });
+            const params = new URLSearchParams({ orderId, order_id: orderId, phone });
             const res = await fetch(`${OKAPEA_CONFIG.WORKER_API_URL}/track?${params.toString()}`);
-            if (res.ok) return await res.json();
+            if (res.ok) {
+              const data = await res.json();
+              return normalizeOrder(data.order || data);
+            }
           }
         } catch (e) {}
         return null;
+      },
+      async sendOtp(channel, identifier) {
+        if (navigator.onLine && OKAPEA_CONFIG.WORKER_API_URL) {
+          try {
+            const res = await fetch(`${OKAPEA_CONFIG.WORKER_API_URL}/auth/send-otp`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ channel, identifier })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              return { ok: true, mode: "live", message: data.message || "OTP dispatched", demoOtp: data.demoOtp || null };
+            }
+          } catch (e) {}
+          if (channel === "email" && OKAPEA_CONFIG.SUPABASE_URL && OKAPEA_CONFIG.SUPABASE_ANON_KEY) {
+            try {
+              const sbRes = await fetch(`${OKAPEA_CONFIG.SUPABASE_URL}/auth/v1/otp`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "apikey": OKAPEA_CONFIG.SUPABASE_ANON_KEY
+                },
+                body: JSON.stringify({ email: identifier })
+              });
+              if (sbRes.ok) return { ok: true, mode: "supabase", message: "OTP sent to email", demoOtp: null };
+            } catch (e) {}
+          }
+        }
+        return { ok: false, mode: "offline" };
+      },
+      async verifyOtp(channel, identifier, otp, name) {
+        if (navigator.onLine && OKAPEA_CONFIG.WORKER_API_URL) {
+          try {
+            const res = await fetch(`${OKAPEA_CONFIG.WORKER_API_URL}/auth/verify-otp`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ channel, identifier, otp, name })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              return {
+                ok: true,
+                mode: "live",
+                session: data.session || { access_token: data.token || data.access_token || null, expires_at: Date.now() + 86400000 },
+                user: data.user || null
+              };
+            }
+            if (res.status === 400 || res.status === 401) {
+              const errData = await res.json().catch(() => ({}));
+              return { ok: false, mode: "live", error: errData.error || "Invalid OTP" };
+            }
+          } catch (e) {}
+          if (channel === "email" && OKAPEA_CONFIG.SUPABASE_URL && OKAPEA_CONFIG.SUPABASE_ANON_KEY) {
+            try {
+              const sbRes = await fetch(`${OKAPEA_CONFIG.SUPABASE_URL}/auth/v1/verify`, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "apikey": OKAPEA_CONFIG.SUPABASE_ANON_KEY
+                },
+                body: JSON.stringify({ email: identifier, token: otp, type: "email" })
+              });
+              if (sbRes.ok) {
+                const sbData = await sbRes.json();
+                return {
+                  ok: true,
+                  mode: "supabase",
+                  session: { access_token: sbData.access_token, refresh_token: sbData.refresh_token, expires_at: Date.now() + (sbData.expires_in || 3600) * 1000 },
+                  user: sbData.user ? { id: sbData.user.id, email: sbData.user.email, name: name || sbData.user.email.split("@")[0], phone: "", provider: "supabase-email" } : null
+                };
+              }
+            } catch (e) {}
+          }
+        }
+        return { ok: false, mode: "offline" };
       }
     };
 
     // Fallback catalog (360 products across 18 pages of 20)
     const BASE_PRODUCTS = [
-      { title: "AeroStride Runner Sneakers", category: "Fashion", price: 1899, mrp: 2999, rating: 4.7, image: "https://lh3.googleusercontent.com/aida/ALJJyrCd3bv9MTZLlQAqsvKM4oYZgP9mGipQwuo7L7bBLsDONuiRm0vbW9iEYGjlcGNs-TjfDy6CtqTNnPqgK0v_6pCPhWC3mu5QQe7lc7Vbw8wvT7fiFyyh8kcYMfTHj5yTcl7uQlDtzBn6K7-LhTEOPNaKVAa2t1MyYtz1ZUbHXLMxP4lLd4uZA9nN1cl9kEhxIKmxy_tCGsHEbX5bXVjymL3u-x_5RV1GIM91_2RUdJ6zZCW_fOc3" },
-      { title: "PulsePods Pro Wireless Earbuds", category: "Electronics", price: 1499, mrp: 2499, rating: 4.6, image: "https://lh3.googleusercontent.com/aida/ALJJyrDQhCP1I8C0AeWcFnMo1jzt-Xb2JibSjOaTTuHGYXxUNoICybaEtaTS1XLdFf54a59m0ycbloUD03OugQsesihdnMLin1jYbkoy16yhbn2hjb-m-uv3Th_IEqwNDw_ixmhnbO0QP7T12Vfxp7eRm2EO6C3zl_6sx22M2uXSGLvGJynB1qtDd6KDqJPN6bvXdIkPPqVVahf18nkURIzPmn2k65J8W0DtK81URDqrSFfeEleh1LFm" },
-      { title: "Nordic Pour Gooseneck Kettle", category: "Home", price: 2199, mrp: 3199, rating: 4.8, image: "https://lh3.googleusercontent.com/aida/ALJJyrDPA4DQPpJMDj-0fst27ywhTIBIRO1vwDJu3Su_n6uOaSnZa71XSD9-5HFkoNJsxEDyMz9nL2dSg3vQjXIiMysXi5u3dslXYcDMllX3zXjsjoL94RTiEEk0IttDvq568-9_12c_GLECJyPgbp382oic7dztCGUW0Rsd5Y2eVoeRFRDeEXDAIZ2zzQ7xGvxfKfmavcfEpC_jeuE6VGegXXFMJ1S94CYejVBBOtwnFR24DFclwGA" },
-      { title: "Coorg Estate Roast Coffee 250g", category: "Daily Needs", price: 399, mrp: 499, rating: 4.9, image: "https://lh3.googleusercontent.com/aida/ALJJyrCzPn6tOy746-tFC6DU3YyBfEX-RHVwlsH6gM-EVrz1h0WgL1reRCP1XnL_V1dHrUaHQDA3G-HlWqiJf27NASOM_M-Vn4Oqm6B5geTkEh1J4OPjrcRFUwGMj55_RIlNI_kC0jp2D2YO-Eutjyw5vzPPDZEjsXMbAZ-nLmImRTWLxyfZmOdfNB0AA2vcM0uuL5afi2UB3Vchi-yXNy8BWXzJA0JhxHysKGyOfja1dotcL-qbqw" },
-      { title: "MetroPack Water-Resistant Backpack", category: "Accessories", price: 1299, mrp: 1999, rating: 4.5, image: "https://lh3.googleusercontent.com/aida/ALJJyrDMl-j8GWg5Rg6NTSe-fqnyqs3VWifeBhUnrKLJdMWpl2pRZhtqgg9_nhQuQLbjVkFOLVjLTXtMyLtb-5Hw5bIdFBaE26fNE2NBT1RhHtdvE5QlkwVEFuZ9MZNW44eIpFHBY_IaD79foL8E0SPYRK_mconTSIdgX8AUSLVmKSd8JkP2odUvFrrmG_EiFPRWTPUkjkmxW-_M4PQVvEF7JhCs6L_JI_-GSVTRhs9cpSbbJ7-6EtcQbA" },
-      { title: "Kinetix AMOLED Fitness Watch", category: "Electronics", price: 2799, mrp: 4499, rating: 4.6, image: "https://lh3.googleusercontent.com/aida/ALJJyrBjdoVKplSuLCNuPf_GGiiwfmoIFYwK-Tb5IGmXkQTXVGHYZpC9Y7fhFWAVpbLUTE5JvoWAUfgeFWtV0LMyqpXyej6TCujBtGXYCbsDndBNei5GjWgRbGc95QO61pWMJunH0BrjDaRO8LdFYNIGkt6oIxVM4-GbYwYXglWjUjE8eN9E5xDr1ZBPnW4BBGWmVw1bpUKTotqTTTjtmv383UUFisJQmBbsiwPgitkfkxcS3OtjLw" },
-      { title: "Terracotta Heavyweight Cotton Tee", category: "Fashion", price: 599, mrp: 999, rating: 4.7, image: "https://lh3.googleusercontent.com/aida/ALJJyrDj-volRrMuqAIsBqcpc0A2XCP_4EmY-OSJWy14TN2VFCfeXV8M3_aukCE7Zn1LqxGqyjlVU1oqX2sp-21DAnlANcLfEhc9vfAiW8HbKE3o-XSRWiuDoH6_1kDyTGt7_BfDLepOeGdeTC1zcUBq1ojZ70NSczB1zzhnbTGvxX6cq0ofhcRiuDpcn4dx1Ot6w5l12ok3ZIkkxtRdOZl_9mtu60GTPCo1g5JhyDfCIdJQXUXzKA2YCEsbzA" },
-      { title: "ThermoLock Steel Flask 750ml", category: "Daily Needs", price: 699, mrp: 1099, rating: 4.8, image: "https://lh3.googleusercontent.com/aida/ALJJyrDxZ_bxZ1-cdIgLlZZ1srXXOZVJoaHJ23aStf6eP2V9n__bS8z81LnuToRZqy3l7mzhvNWxR38jbDIhgGnSQ58VG4cH24vdJ8CjOa6wxzOHvjs-5WMCfGSzYjSbQUdRcSSqvupjV43_vU2WUfubYPc28GpngrCo8veEA0LQ2FrZ0hxVWVeJfFP4MS48jwhrWUxzMKZqoSwIoCiUgR5GrQz5esYi6JhPNsNcLdESEfmLz0Vyi0M" },
-      { title: "CloudWalk Knit Slip-On Shoes", category: "Fashion", price: 1599, mrp: 2499, rating: 4.5, image: "https://lh3.googleusercontent.com/aida/ALJJyrCd3bv9MTZLlQAqsvKM4oYZgP9mGipQwuo7L7bBLsDONuiRm0vbW9iEYGjlcGNs-TjfDy6CtqTNnPqgK0v_6pCPhWC3mu5QQe7lc7Vbw8wvT7fiFyyh8kcYMfTHj5yTcl7uQlDtzBn6K7-LhTEOPNaKVAa2t1MyYtz1ZUbHXLMxP4lLd4uZA9nN1cl9kEhxIKmxy_tCGsHEbX5bXVjymL3u-x_5RV1GIM91_2RUdJ6zZCW_fOc3" },
-      { title: "SonicBuds Lite ANC Earphones", category: "Electronics", price: 1199, mrp: 1999, rating: 4.4, image: "https://lh3.googleusercontent.com/aida/ALJJyrDQhCP1I8C0AeWcFnMo1jzt-Xb2JibSjOaTTuHGYXxUNoICybaEtaTS1XLdFf54a59m0ycbloUD03OugQsesihdnMLin1jYbkoy16yhbn2hjb-m-uv3Th_IEqwNDw_ixmhnbO0QP7T12Vfxp7eRm2EO6C3zl_6sx22M2uXSGLvGJynB1qtDd6KDqJPN6bvXdIkPPqVVahf18nkURIzPmn2k65J8W0DtK81URDqrSFfeEleh1LFm" },
-      { title: "BrewCraft Electric Drip Kettle", category: "Home", price: 1799, mrp: 2599, rating: 4.7, image: "https://lh3.googleusercontent.com/aida/ALJJyrDPA4DQPpJMDj-0fst27ywhTIBIRO1vwDJu3Su_n6uOaSnZa71XSD9-5HFkoNJsxEDyMz9nL2dSg3vQjXIiMysXi5u3dslXYcDMllX3zXjsjoL94RTiEEk0IttDvq568-9_12c_GLECJyPgbp382oic7dztCGUW0Rsd5Y2eVoeRFRDeEXDAIZ2zzQ7xGvxfKfmavcfEpC_jeuE6VGegXXFMJ1S94CYejVBBOtwnFR24DFclwGA" },
-      { title: "Malabar Dark Roast Whole Beans", category: "Daily Needs", price: 449, mrp: 550, rating: 4.8, image: "https://lh3.googleusercontent.com/aida/ALJJyrCzPn6tOy746-tFC6DU3YyBfEX-RHVwlsH6gM-EVrz1h0WgL1reRCP1XnL_V1dHrUaHQDA3G-HlWqiJf27NASOM_M-Vn4Oqm6B5geTkEh1J4OPjrcRFUwGMj55_RIlNI_kC0jp2D2YO-Eutjyw5vzPPDZEjsXMbAZ-nLmImRTWLxyfZmOdfNB0AA2vcM0uuL5afi2UB3Vchi-yXNy8BWXzJA0JhxHysKGyOfja1dotcL-qbqw" },
-      { title: "UrbanDay Laptop Sleeve Backpack", category: "Accessories", price: 1499, mrp: 2299, rating: 4.6, image: "https://lh3.googleusercontent.com/aida/ALJJyrDMl-j8GWg5Rg6NTSe-fqnyqs3VWifeBhUnrKLJdMWpl2pRZhtqgg9_nhQuQLbjVkFOLVjLTXtMyLtb-5Hw5bIdFBaE26fNE2NBT1RhHtdvE5QlkwVEFuZ9MZNW44eIpFHBY_IaD79foL8E0SPYRK_mconTSIdgX8AUSLVmKSd8JkP2odUvFrrmG_EiFPRWTPUkjkmxW-_M4PQVvEF7JhCs6L_JI_-GSVTRhs9cpSbbJ7-6EtcQbA" },
-      { title: "ChronoFit Sport Smartwatch", category: "Electronics", price: 2299, mrp: 3699, rating: 4.5, image: "https://lh3.googleusercontent.com/aida/ALJJyrBjdoVKplSuLCNuPf_GGiiwfmoIFYwK-Tb5IGmXkQTXVGHYZpC9Y7fhFWAVpbLUTE5JvoWAUfgeFWtV0LMyqpXyej6TCujBtGXYCbsDndBNei5GjWgRbGc95QO61pWMJunH0BrjDaRO8LdFYNIGkt6oIxVM4-GbYwYXglWjUjE8eN9E5xDr1ZBPnW4BBGWmVw1bpUKTotqTTTjtmv383UUFisJQmBbsiwPgitkfkxcS3OtjLw" },
-      { title: "Essential Crew Organic T-Shirt", category: "Fashion", price: 549, mrp: 899, rating: 4.6, image: "https://lh3.googleusercontent.com/aida/ALJJyrDj-volRrMuqAIsBqcpc0A2XCP_4EmY-OSJWy14TN2VFCfeXV8M3_aukCE7Zn1LqxGqyjlVU1oqX2sp-21DAnlANcLfEhc9vfAiW8HbKE3o-XSRWiuDoH6_1kDyTGt7_BfDLepOeGdeTC1zcUBq1ojZ70NSczB1zzhnbTGvxX6cq0ofhcRiuDpcn4dx1Ot6w5l12ok3ZIkkxtRdOZl_9mtu60GTPCo1g5JhyDfCIdJQXUXzKA2YCEsbzA" },
-      { title: "HydroPure Insulated Bottle 1L", category: "Daily Needs", price: 849, mrp: 1299, rating: 4.9, image: "https://lh3.googleusercontent.com/aida/ALJJyrDxZ_bxZ1-cdIgLlZZ1srXXOZVJoaHJ23aStf6eP2V9n__bS8z81LnuToRZqy3l7mzhvNWxR38jbDIhgGnSQ58VG4cH24vdJ8CjOa6wxzOHvjs-5WMCfGSzYjSbQUdRcSSqvupjV43_vU2WUfubYPc28GpngrCo8veEA0LQ2FrZ0hxVWVeJfFP4MS48jwhrWUxzMKZqoSwIoCiUgR5GrQz5esYi6JhPNsNcLdESEfmLz0Vyi0M" },
-      { title: "SprintFlex Trail Sneakers", category: "Fashion", price: 2199, mrp: 3499, rating: 4.8, image: "https://lh3.googleusercontent.com/aida/ALJJyrCd3bv9MTZLlQAqsvKM4oYZgP9mGipQwuo7L7bBLsDONuiRm0vbW9iEYGjlcGNs-TjfDy6CtqTNnPqgK0v_6pCPhWC3mu5QQe7lc7Vbw8wvT7fiFyyh8kcYMfTHj5yTcl7uQlDtzBn6K7-LhTEOPNaKVAa2t1MyYtz1ZUbHXLMxP4lLd4uZA9nN1cl9kEhxIKmxy_tCGsHEbX5bXVjymL3u-x_5RV1GIM91_2RUdJ6zZCW_fOc3" },
-      { title: "StudioBass True Wireless Buds", category: "Electronics", price: 1899, mrp: 2999, rating: 4.7, image: "https://lh3.googleusercontent.com/aida/ALJJyrDQhCP1I8C0AeWcFnMo1jzt-Xb2JibSjOaTTuHGYXxUNoICybaEtaTS1XLdFf54a59m0ycbloUD03OugQsesihdnMLin1jYbkoy16yhbn2hjb-m-uv3Th_IEqwNDw_ixmhnbO0QP7T12Vfxp7eRm2EO6C3zl_6sx22M2uXSGLvGJynB1qtDd6KDqJPN6bvXdIkPPqVVahf18nkURIzPmn2k65J8W0DtK81URDqrSFfeEleh1LFm" },
-      { title: "Hearth Matte Table Kettle", category: "Home", price: 1999, mrp: 2899, rating: 4.6, image: "https://lh3.googleusercontent.com/aida/ALJJyrDPA4DQPpJMDj-0fst27ywhTIBIRO1vwDJu3Su_n6uOaSnZa71XSD9-5HFkoNJsxEDyMz9nL2dSg3vQjXIiMysXi5u3dslXYcDMllX3zXjsjoL94RTiEEk0IttDvq568-9_12c_GLECJyPgbp382oic7dztCGUW0Rsd5Y2eVoeRFRDeEXDAIZ2zzQ7xGvxfKfmavcfEpC_jeuE6VGegXXFMJ1S94CYejVBBOtwnFR24DFclwGA" },
-      { title: "Campus Compact Daypack 22L", category: "Accessories", price: 999, mrp: 1699, rating: 4.5, image: "https://lh3.googleusercontent.com/aida/ALJJyrDMl-j8GWg5Rg6NTSe-fqnyqs3VWifeBhUnrKLJdMWpl2pRZhtqgg9_nhQuQLbjVkFOLVjLTXtMyLtb-5Hw5bIdFBaE26fNE2NBT1RhHtdvE5QlkwVEFuZ9MZNW44eIpFHBY_IaD79foL8E0SPYRK_mconTSIdgX8AUSLVmKSd8JkP2odUvFrrmG_EiFPRWTPUkjkmxW-_M4PQVvEF7JhCs6L_JI_-GSVTRhs9cpSbbJ7-6EtcQbA" }
+      { title: "AeroStride Runner Sneakers", category: "Fashion", price: 1899, mrp: 2999, rating: 4.7, image: makeCategoryImage("Fashion") },
+      { title: "PulsePods Pro Wireless Earbuds", category: "Electronics", price: 1499, mrp: 2499, rating: 4.6, image: makeCategoryImage("Electronics") },
+      { title: "Nordic Pour Gooseneck Kettle", category: "Home", price: 2199, mrp: 3199, rating: 4.8, image: makeCategoryImage("Home") },
+      { title: "Coorg Estate Roast Coffee 250g", category: "Daily Needs", price: 399, mrp: 499, rating: 4.9, image: makeCategoryImage("Daily Needs") },
+      { title: "MetroPack Water-Resistant Backpack", category: "Accessories", price: 1299, mrp: 1999, rating: 4.5, image: makeCategoryImage("Accessories") },
+      { title: "Kinetix AMOLED Fitness Watch", category: "Electronics", price: 2799, mrp: 4499, rating: 4.6, image: makeCategoryImage("Electronics") },
+      { title: "Terracotta Heavyweight Cotton Tee", category: "Fashion", price: 599, mrp: 999, rating: 4.7, image: makeCategoryImage("Fashion") },
+      { title: "ThermoLock Steel Flask 750ml", category: "Daily Needs", price: 699, mrp: 1099, rating: 4.8, image: makeCategoryImage("Daily Needs") },
+      { title: "CloudWalk Knit Slip-On Shoes", category: "Fashion", price: 1599, mrp: 2499, rating: 4.5, image: makeCategoryImage("Fashion") },
+      { title: "SonicBuds Lite ANC Earphones", category: "Electronics", price: 1199, mrp: 1999, rating: 4.4, image: makeCategoryImage("Electronics") },
+      { title: "BrewCraft Electric Drip Kettle", category: "Home", price: 1799, mrp: 2599, rating: 4.7, image: makeCategoryImage("Home") },
+      { title: "Malabar Dark Roast Whole Beans", category: "Daily Needs", price: 449, mrp: 550, rating: 4.8, image: makeCategoryImage("Daily Needs") },
+      { title: "UrbanDay Laptop Sleeve Backpack", category: "Accessories", price: 1499, mrp: 2299, rating: 4.6, image: makeCategoryImage("Accessories") },
+      { title: "ChronoFit Sport Smartwatch", category: "Electronics", price: 2299, mrp: 3699, rating: 4.5, image: makeCategoryImage("Electronics") },
+      { title: "Essential Crew Organic T-Shirt", category: "Fashion", price: 549, mrp: 899, rating: 4.6, image: makeCategoryImage("Fashion") },
+      { title: "HydroPure Insulated Bottle 1L", category: "Daily Needs", price: 849, mrp: 1299, rating: 4.9, image: makeCategoryImage("Daily Needs") },
+      { title: "SprintFlex Trail Sneakers", category: "Fashion", price: 2199, mrp: 3499, rating: 4.8, image: makeCategoryImage("Fashion") },
+      { title: "StudioBass True Wireless Buds", category: "Electronics", price: 1899, mrp: 2999, rating: 4.7, image: makeCategoryImage("Electronics") },
+      { title: "Hearth Matte Table Kettle", category: "Home", price: 1999, mrp: 2899, rating: 4.6, image: makeCategoryImage("Home") },
+      { title: "Campus Compact Daypack 22L", category: "Accessories", price: 999, mrp: 1699, rating: 4.5, image: makeCategoryImage("Accessories") }
     ];
 
     const FALLBACK_CATALOG = Array.from({ length: 360 }, (_, idx) => {
@@ -3990,7 +4497,7 @@
         phone: "9876543210",
         status: "Out for Delivery",
         total: 1899,
-        address: "Flat 402, Greenview Residency, Indiranagar, Bengaluru - 560038",
+        address: `Flat 402, Greenview Residency, Central Zone - ${OKAPEA_CONFIG.DEFAULT_PINCODE}`,
         notes: "Package arrived at local delivery hub. Delivery partner is on the way.",
         items: [{ title: "AeroStride Runner Sneakers", qty: 1, price: 1899 }]
       },
@@ -4002,7 +4509,7 @@
         phone: "9876543210",
         status: "Delivered",
         total: 1898,
-        address: "Flat 402, Greenview Residency, Indiranagar, Bengaluru - 560038",
+        address: `Flat 402, Greenview Residency, Central Zone - ${OKAPEA_CONFIG.DEFAULT_PINCODE}`,
         notes: "Delivered at doorstep. Thank you for shopping with Okapea!",
         items: [
           { title: "PulsePods Pro Wireless Earbuds", qty: 1, price: 1499 },
@@ -4021,12 +4528,14 @@
       totalItems: 0,
       category: "",
       search: "",
+      pincode: OKAPEA_CONFIG.DEFAULT_PINCODE,
       loading: false,
       cart: [],
       orderConfirmed: null,
       orderFilter: "all",
       orders: [],
       user: null,
+      session: null,
       authMode: "signin",
       addresses: [],
       editingAddressId: null,
@@ -4034,6 +4543,7 @@
       paymentMethod: "UPI",
       gateChannel: "phone",
       gateOtp: null,
+      gateOtpSent: false,
       selectedAddressId: null,
       checkoutNewAddressMode: false
     };
@@ -4070,6 +4580,56 @@
       el.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function updateHeaderPincode() {
+      const el = document.getElementById("headerPincodeLabel");
+      if (el) el.textContent = state.pincode || OKAPEA_CONFIG.DEFAULT_PINCODE;
+    }
+
+    function openPincodeModal() {
+      const modal = document.getElementById("pincodeModal");
+      const input = document.getElementById("pincodeInput");
+      const err = document.getElementById("pincodeError");
+      if (!modal) return;
+      if (err) err.classList.remove("visible");
+      if (input) input.value = state.pincode || OKAPEA_CONFIG.DEFAULT_PINCODE;
+      document.querySelectorAll(".pin-preset-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.textContent.includes(state.pincode));
+      });
+      modal.classList.remove("hidden");
+    }
+
+    function closePincodeModal() {
+      const modal = document.getElementById("pincodeModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function applyPincode(pin) {
+      const clean = String(pin || "").trim();
+      if (!/^\d{6}$/.test(clean)) return;
+      state.pincode = clean;
+      writeStorage("okapea_pincode", clean);
+      updateHeaderPincode();
+      closePincodeModal();
+      state.page = 1;
+      loadProducts();
+      showToast(`Delivery pincode set to ${clean}`);
+    }
+
+    function handlePincodeForm(e) {
+      e.preventDefault();
+      const input = document.getElementById("pincodeInput");
+      const err = document.getElementById("pincodeError");
+      const val = (input?.value || "").trim();
+      if (!/^\d{6}$/.test(val)) {
+        if (err) {
+          err.textContent = "Please enter a valid 6-digit pincode.";
+          err.classList.add("visible");
+        }
+        return;
+      }
+      applyPincode(val);
     }
 
     // View Router
@@ -4125,13 +4685,15 @@
           page: String(state.page),
           limit: String(PAGE_LIMIT),
           search: state.search.trim(),
-          category: state.category
+          category: state.category,
+          pincode: state.pincode || OKAPEA_CONFIG.DEFAULT_PINCODE
         });
         const res = await fetch(`${API_BASE_URL}/products?${params.toString()}`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
-        const items = Array.isArray(data) ? data : (data.products || data.items || []);
+        const rawItems = Array.isArray(data) ? data : (data.products || data.items || []);
+        const items = rawItems.map(normalizeProduct);
         const total = typeof data.total === "number" ? data.total : items.length;
         const totalPages = typeof data.totalPages === "number"
           ? data.totalPages
@@ -4150,7 +4712,12 @@
 
     function applyFallbackProducts() {
       const adminOverrides = readStorage("okapea_admin_products", null);
-      let catalog = FALLBACK_CATALOG.map((p) => p.id === "OKP-PROD-3" ? { ...p, stock: 0 } : { ...p, stock: 25 });
+      let catalog = FALLBACK_CATALOG.map((p) => ({
+        ...p,
+        stock: p.id === "OKP-PROD-3" ? 0 : 25,
+        storeName: p.storeName || "Okapea Central Hub",
+        storePincode: p.storePincode || OKAPEA_CONFIG.DEFAULT_PINCODE
+      }));
       if (Array.isArray(adminOverrides)) {
         const overrideMap = new Map(adminOverrides.map((a) => [a.id, a]));
         const extra = adminOverrides.filter((a) => !catalog.some((c) => c.id === a.id));
@@ -4158,10 +4725,16 @@
       }
 
       const q = state.search.trim().toLowerCase();
+      const activePin = state.pincode || OKAPEA_CONFIG.DEFAULT_PINCODE;
       const filtered = catalog.filter((p) => {
         const matchCat = !state.category || p.category === state.category;
-        const matchSearch = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const matchSearch = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.storeName || "").toLowerCase().includes(q);
         return matchCat && matchSearch;
+      });
+      filtered.sort((a, b) => {
+        const aLocal = String(a.storePincode || "") === activePin ? 0 : 1;
+        const bLocal = String(b.storePincode || "") === activePin ? 0 : 1;
+        return aLocal - bLocal;
       });
 
       state.totalItems = filtered.length;
@@ -4199,7 +4772,7 @@
         return;
       }
 
-      countEl.textContent = `${state.totalItems} ${state.totalItems === 1 ? "product" : "products"} available`;
+      countEl.textContent = `${state.totalItems} ${state.totalItems === 1 ? "product" : "products"} • Pincode ${state.pincode || OKAPEA_CONFIG.DEFAULT_PINCODE}`;
       pageInfo.innerHTML = `Page <strong>${state.page}</strong> of ${state.totalPages}`;
       prevBtn.disabled = state.page <= 1;
       nextBtn.disabled = state.page >= state.totalPages;
@@ -4216,16 +4789,25 @@
       }
 
       grid.innerHTML = state.products.map((p) => {
-        const inCart = state.cart.some((c) => c.id === p.id);
-        const isOut = typeof p.stock === "number" && p.stock <= 0;
+        const cartItem = state.cart.find((c) => String(c.id) === String(p.id));
+        const qtyInCart = cartItem ? cartItem.qty : 0;
+        const stockVal = typeof p.stock === "number" ? p.stock : 25;
+        const isOut = stockVal <= 0;
+        const isLow = !isOut && stockVal <= 5;
+        const sellerLabel = `${p.storeName || "Okapea Hub"} • ${p.storePincode || OKAPEA_CONFIG.DEFAULT_PINCODE}`;
+
         return `
           <article class="product-card" style="${isOut ? 'opacity: 0.82;' : ''}">
             <div class="product-thumb">
-              <img src="${escapeHtml(p.image || 'https://lh3.googleusercontent.com/aida/ALJJyrCd3bv9MTZLlQAqsvKM4oYZgP9mGipQwuo7L7bBLsDONuiRm0vbW9iEYGjlcGNs-TjfDy6CtqTNnPqgK0v_6pCPhWC3mu5QQe7lc7Vbw8wvT7fiFyyh8kcYMfTHj5yTcl7uQlDtzBn6K7-LhTEOPNaKVAa2t1MyYtz1ZUbHXLMxP4lLd4uZA9nN1cl9kEhxIKmxy_tCGsHEbX5bXVjymL3u-x_5RV1GIM91_2RUdJ6zZCW_fOc3')}" onerror="this.onerror=null;this.src=IMAGE_FALLBACK_SVG;" alt="${escapeHtml(p.title)}" loading="lazy" />
+              <img src="${escapeHtml(p.image || IMAGE_FALLBACK_SVG)}" onerror="this.onerror=null;this.src=IMAGE_FALLBACK_SVG;" alt="${escapeHtml(p.title)}" loading="lazy" />
               <span class="product-cat-tag">${escapeHtml(p.category || 'General')}</span>
-              ${isOut ? `<span class="stock-out-tag">Out of Stock</span>` : ""}
+              ${isOut
+                ? `<span class="stock-out-tag">Out of Stock</span>`
+                : `<span class="stock-in-tag ${isLow ? 'low' : ''} tabular">${isLow ? `Only ${stockVal} left` : `In Stock (${stockVal})`}</span>`
+              }
             </div>
             <div class="product-body">
+              <div class="product-seller-tag">${escapeHtml(sellerLabel)}</div>
               <h2 class="product-title">${escapeHtml(p.title)}</h2>
               <div class="product-rating tabular">
                 <span class="star-icon" aria-hidden="true">
@@ -4240,9 +4822,17 @@
                   <span class="product-price tabular">${formatINR(p.price)}</span>
                   ${p.mrp && p.mrp > p.price ? `<span class="product-mrp tabular">${formatINR(p.mrp)}</span>` : ""}
                 </div>
-                <button type="button" class="add-btn ${inCart && !isOut ? 'added' : ''}" ${isOut ? 'disabled' : ''} onclick="addToCart('${escapeAttr(p.id)}')">
-                  ${isOut ? 'Stock Out' : inCart ? 'Added ✓' : '+ Add'}
-                </button>
+                ${isOut ? `
+                  <button type="button" class="add-btn" disabled>Stock Out</button>
+                ` : qtyInCart > 0 ? `
+                  <div class="card-qty-stepper" aria-label="Quantity controls">
+                    <button type="button" class="card-qty-btn" aria-label="Decrease quantity" onclick="updateCartQty('${escapeAttr(p.id)}', -1)">−</button>
+                    <span class="card-qty-val tabular">${qtyInCart}</span>
+                    <button type="button" class="card-qty-btn" aria-label="Increase quantity" onclick="updateCartQty('${escapeAttr(p.id)}', 1)">+</button>
+                  </div>
+                ` : `
+                  <button type="button" class="add-btn" onclick="addToCart('${escapeAttr(p.id)}')">+ Add</button>
+                `}
               </div>
             </div>
           </article>
@@ -4295,8 +4885,8 @@
           price: Number(product.price),
           image: product.image,
           storeName: product.storeName || "Okapea Central Hub",
-          storeAddress: product.storeAddress || "12 MG Road, Indiranagar",
-          storePincode: product.storePincode || "560038",
+          storeAddress: product.storeAddress || "12 Main Market Road",
+          storePincode: product.storePincode || OKAPEA_CONFIG.DEFAULT_PINCODE,
           qty: 1
         });
       }
@@ -4337,7 +4927,7 @@
     function computeDeliverySummary(pincode) {
       const pin = String(pincode || "").trim();
       const firstItem = state.cart[0] || {};
-      const storePin = String(firstItem.storePincode || "560038");
+      const storePin = String(firstItem.storePincode || OKAPEA_CONFIG.DEFAULT_PINCODE);
       const storeName = firstItem.storeName || "Okapea Central Hub";
 
       if (!/^\d{6}$/.test(pin)) {
@@ -4480,10 +5070,10 @@
 
       const itemsHtml = state.cart.map((item) => `
         <div class="cart-item">
-          <img class="cart-item-img" src="${escapeHtml(item.image || 'https://lh3.googleusercontent.com/aida/ALJJyrCd3bv9MTZLlQAqsvKM4oYZgP9mGipQwuo7L7bBLsDONuiRm0vbW9iEYGjlcGNs-TjfDy6CtqTNnPqgK0v_6pCPhWC3mu5QQe7lc7Vbw8wvT7fiFyyh8kcYMfTHj5yTcl7uQlDtzBn6K7-LhTEOPNaKVAa2t1MyYtz1ZUbHXLMxP4lLd4uZA9nN1cl9kEhxIKmxy_tCGsHEbX5bXVjymL3u-x_5RV1GIM91_2RUdJ6zZCW_fOc3')}" onerror="this.onerror=null;this.src=IMAGE_FALLBACK_SVG;" alt="${escapeHtml(item.title)}" />
+          <img class="cart-item-img" src="${escapeHtml(item.image || IMAGE_FALLBACK_SVG)}" onerror="this.onerror=null;this.src=IMAGE_FALLBACK_SVG;" alt="${escapeHtml(item.title)}" />
           <div class="cart-item-info">
             <div class="cart-item-title">${escapeHtml(item.title)}</div>
-            <div style="font-size: 11px; color: var(--text-muted);">From: ${escapeHtml(item.storeName || 'Okapea Hub')} (${escapeHtml(item.storePincode || '560038')})</div>
+            <div style="font-size: 11px; color: var(--text-muted);">From: ${escapeHtml(item.storeName || 'Okapea Hub')} (${escapeHtml(item.storePincode || OKAPEA_CONFIG.DEFAULT_PINCODE)})</div>
             <div class="cart-item-price tabular">${formatINR(item.price * item.qty)}</div>
             <div class="cart-item-controls">
               <div class="qty-stepper">
@@ -4550,7 +5140,7 @@
         </div>
         <div class="form-field">
           <label class="form-label" for="codPincode">6-digit Pincode</label>
-          <input id="codPincode" type="text" maxlength="6" inputmode="numeric" class="form-input" placeholder="560038" oninput="refreshCheckoutPricing()" required />
+          <input id="codPincode" type="text" maxlength="6" inputmode="numeric" class="form-input" placeholder="${escapeAttr(OKAPEA_CONFIG.DEFAULT_PINCODE)}" oninput="refreshCheckoutPricing()" required />
         </div>
       `;
 
@@ -4614,24 +5204,37 @@
       const deliv = computeDeliverySummary(pincode);
       const orderTotal = subtotal + deliv.charge;
       const isUpi = state.paymentMethod === "UPI";
+      const clientOrderId = generateOrderId();
+      const orderedNow = formatOrderTimestamp(Date.now());
+      const orderItems = state.cart.map((i) => ({
+        id: i.id, title: i.title, price: i.price, qty: i.qty,
+        storeName: i.storeName, storeAddress: i.storeAddress, storePincode: i.storePincode
+      }));
       const payload = {
+        orderId: clientOrderId,
+        order_id: clientOrderId,
         name,
+        customer_name: name,
         phone,
         address,
         pincode,
         deliveryCharge: deliv.charge,
+        delivery_charge: deliv.charge,
         distanceKm: deliv.distanceKm,
         freeAreaMatch: deliv.freeAreaMatch,
         total: orderTotal,
         paymentMethod: isUpi ? "UPI / Razorpay" : "COD",
+        payment_method: isUpi ? "UPI / Razorpay" : "COD",
         paymentStatus: isUpi ? "Paid" : "COD Pending",
-        adminAlertPhone: "9239676119",
-        adminAlertEmail: "barundas772008@gmail.com",
+        payment_status: isUpi ? "Paid" : "COD Pending",
+        orderedAt: orderedNow,
+        ordered_at: orderedNow,
+        adminAlertPhone: OKAPEA_CONFIG.ADMIN_PHONE,
+        adminAlertEmail: OKAPEA_CONFIG.ADMIN_EMAIL,
         userId: state.user ? state.user.id : null,
-        items: state.cart.map((i) => ({
-          id: i.id, title: i.title, price: i.price, qty: i.qty,
-          storeName: i.storeName, storeAddress: i.storeAddress, storePincode: i.storePincode
-        }))
+        user_id: state.user ? state.user.id : null,
+        items: orderItems,
+        items_json: orderItems
       };
 
       btn.disabled = true;
@@ -5034,22 +5637,17 @@
     }
 
     function connectWithGoogle(fromGate) {
-      const demoUser = {
-        id: "OKP-USR-48291",
-        name: "Aarav Sharma",
-        email: "aarav.sharma@gmail.com",
-        phone: "9876543210",
-        provider: "google"
-      };
-      state.user = demoUser;
-      writeStorage("okapea_user", demoUser);
-      updateHeaderUserChip();
-      renderProfileView();
+      if (navigator.onLine && OKAPEA_CONFIG.SUPABASE_URL && /^https?:$/.test(location.protocol)) {
+        const redirectTo = encodeURIComponent(window.location.href.split("#")[0]);
+        window.location.href = `${OKAPEA_CONFIG.SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}`;
+        return;
+      }
       if (fromGate) {
         const gate = document.getElementById("authGateOverlay");
         if (gate) gate.classList.add("hidden");
       }
-      showToast("Connected with Google");
+      switchView("profile");
+      showToast("Google OAuth requires a live HTTPS session. Use Mobile/Email OTP.");
     }
 
     function handleAuthSubmit(e) {
@@ -5087,6 +5685,10 @@
         provider: "email"
       };
 
+      const prevUser = state.user;
+      if (prevUser && (prevUser.email !== userObj.email || prevUser.phone !== userObj.phone)) {
+        clearPreviousUserSessionData();
+      }
       state.user = userObj;
       writeStorage("okapea_user", userObj);
       updateHeaderUserChip();
@@ -5094,9 +5696,19 @@
       showToast(state.authMode === "signup" ? "Account created!" : "Signed in successfully");
     }
 
+    function clearPreviousUserSessionData() {
+      state.addresses = [];
+      state.selectedAddressId = null;
+      state.checkoutNewAddressMode = false;
+      writeStorage("okapea_addresses", []);
+    }
+
     function logoutUser() {
       state.user = null;
+      state.session = null;
       writeStorage("okapea_user", null);
+      writeStorage("okapea_session", null);
+      clearPreviousUserSessionData();
       updateHeaderUserChip();
       renderProfileView();
       showToast("Logged out");
@@ -5430,6 +6042,7 @@
     function setGateChannel(channel) {
       state.gateChannel = channel;
       state.gateOtp = null;
+      state.gateOtpSent = false;
       document.getElementById("gateTabPhone").classList.toggle("active", channel === "phone");
       document.getElementById("gateTabEmail").classList.toggle("active", channel === "email");
       const label = document.getElementById("gateInputLabel");
@@ -5455,7 +6068,7 @@
       err.classList.remove("visible");
     }
 
-    function handleGateSubmit(e) {
+    async function handleGateSubmit(e) {
       e.preventDefault();
       const inputVal = (document.getElementById("gateIdentifier").value || "").trim();
       const gateName = (document.getElementById("gateName")?.value || "").trim();
@@ -5477,34 +6090,85 @@
         return;
       }
 
-      if (!state.gateOtp) {
+      if (!state.gateOtpSent) {
+        btn.disabled = true;
+        btn.textContent = "Sending OTP...";
+        const res = await OkapeaService.sendOtp(state.gateChannel, inputVal);
+        btn.disabled = false;
+
+        if (res.ok) {
+          state.gateOtpSent = true;
+          state.gateOtp = res.demoOtp || null;
+          otpBox.classList.remove("hidden");
+          otpBox.style.display = "flex";
+          hintEl.textContent = res.demoOtp ? `(OTP: ${res.demoOtp})` : "(Sent to your " + state.gateChannel + ")";
+          otpInput.value = "";
+          otpInput.focus();
+          btn.textContent = "Verify OTP & Continue";
+          showToast(res.message || "OTP sent!");
+          return;
+        }
+
+        // Offline/preview fallback when Worker/Supabase is unreachable
+        state.gateOtpSent = true;
         state.gateOtp = String(Math.floor(1000 + Math.random() * 9000));
         otpBox.classList.remove("hidden");
         otpBox.style.display = "flex";
-        hintEl.textContent = `(Demo OTP: ${state.gateOtp})`;
+        hintEl.textContent = `(Offline Preview OTP: ${state.gateOtp})`;
         otpInput.value = "";
         otpInput.focus();
         btn.textContent = "Verify OTP & Continue";
-        showToast(`OTP sent: ${state.gateOtp}`);
+        showToast(`Offline preview OTP: ${state.gateOtp}`);
         return;
       }
 
-      if (otpInput.value.trim() !== state.gateOtp) {
+      const enteredOtp = otpInput.value.trim();
+      if (!/^\d{4,6}$/.test(enteredOtp)) {
+        errEl.textContent = "Please enter the OTP code.";
+        errEl.classList.add("visible");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      const verifyRes = await OkapeaService.verifyOtp(state.gateChannel, inputVal, enteredOtp, gateName);
+      btn.disabled = false;
+      btn.textContent = "Verify OTP & Continue";
+
+      if (verifyRes.mode === "live" && !verifyRes.ok) {
+        errEl.textContent = verifyRes.error || "Invalid OTP. Please check and try again.";
+        errEl.classList.add("visible");
+        return;
+      }
+
+      if (verifyRes.mode === "offline" && state.gateOtp && enteredOtp !== state.gateOtp) {
         errEl.textContent = "Invalid OTP. Please check and try again.";
         errEl.classList.add("visible");
         return;
       }
 
       const isPhone = state.gateChannel === "phone";
-      const userObj = {
+      const userObj = verifyRes.user || {
         id: "OKP-USR-" + Math.floor(10000 + Math.random() * 89999),
         name: gateName || (isPhone ? "Okapea Shopper" : inputVal.split("@")[0]),
         email: isPhone ? "shopper@okapea.in" : inputVal,
-        phone: isPhone ? inputVal : "9876543210",
+        phone: isPhone ? inputVal : "",
         provider: isPhone ? "phone-otp" : "email-otp"
       };
+      const sessionObj = verifyRes.session || {
+        access_token: null,
+        expires_at: Date.now() + 86400000,
+        mode: verifyRes.mode
+      };
+
+      const prevUser = state.user;
+      if (prevUser && (prevUser.email !== userObj.email || prevUser.phone !== userObj.phone)) {
+        clearPreviousUserSessionData();
+      }
       state.user = userObj;
+      state.session = sessionObj;
       writeStorage("okapea_user", userObj);
+      writeStorage("okapea_session", sessionObj);
       updateHeaderUserChip();
       renderProfileView();
       document.getElementById("authGateOverlay").classList.add("hidden");
@@ -5528,11 +6192,41 @@
       }, 2000);
     }
 
+    function hydrateOAuthSessionFromHash() {
+      if (!location.hash || !location.hash.includes("access_token=")) return;
+      const params = new URLSearchParams(location.hash.slice(1));
+      const accessToken = params.get("access_token");
+      if (!accessToken) return;
+      const sessionObj = {
+        access_token: accessToken,
+        refresh_token: params.get("refresh_token") || null,
+        expires_at: Date.now() + Number(params.get("expires_in") || 3600) * 1000,
+        mode: "supabase-oauth"
+      };
+      state.session = sessionObj;
+      writeStorage("okapea_session", sessionObj);
+      if (!state.user) {
+        state.user = {
+          id: "OKP-OAUTH-" + Date.now().toString().slice(-5),
+          name: "Google Shopper",
+          email: "verified@okapea.in",
+          phone: "",
+          provider: "google"
+        };
+        writeStorage("okapea_user", state.user);
+      }
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+
     // Init
     state.cart = readStorage("okapea_cart", []);
     state.orders = readStorage("okapea_orders", DEFAULT_ORDERS);
     state.addresses = readStorage("okapea_addresses", DEFAULT_ADDRESSES);
     state.user = readStorage("okapea_user", null);
+    state.session = readStorage("okapea_session", null);
+    state.pincode = readStorage("okapea_pincode", OKAPEA_CONFIG.DEFAULT_PINCODE);
+    hydrateOAuthSessionFromHash();
+    updateHeaderPincode();
     updateCartBadges();
     updateHeaderUserChip();
     loadProducts();
