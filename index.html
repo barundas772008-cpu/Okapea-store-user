@@ -4229,8 +4229,8 @@
     const OKAPEA_CONFIG = {
       API_BASE: "https://okapea-api.barundas772008.workers.dev",
       WORKER_API_URL: "https://okapea-api.barundas772008.workers.dev",
-      SUPABASE_URL: "https://rvtxmsfokspsltkouczi.supabase.co",
-      SUPABASE_ANON_KEY: "sb_publishable_71kK6HOqC12czjYaMfRtXA_f5_HVWmY",
+      SUPABASE_URL: "https://qgujfbitxgdtfgrpwjef.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_nJ5u5dVjJ40Hkt4pzMVsVQ_AIt5S6Pp",
       ADMIN_EMAIL: "barundas772008@gmail.com",
       ADMIN_PHONE: "9239676119",
       DEFAULT_PINCODE: "721517"
@@ -4791,7 +4791,7 @@
       grid.innerHTML = state.products.map((p) => {
         const cartItem = state.cart.find((c) => String(c.id) === String(p.id));
         const qtyInCart = cartItem ? cartItem.qty : 0;
-        const stockVal = typeof p.stock === "number" ? p.stock : 25;
+        const stockVal = getProductStock(p);
         const isOut = stockVal <= 0;
         const isLow = !isOut && stockVal <= 5;
         const sellerLabel = `${p.storeName || "Okapea Hub"} • ${p.storePincode || OKAPEA_CONFIG.DEFAULT_PINCODE}`;
@@ -4870,13 +4870,29 @@
     }
 
     // Cart Logic
+    function getProductStock(product) {
+      if (!product) return 0;
+      const n = Number(product.stock);
+      return Number.isFinite(n) ? n : 25;
+    }
+
     function addToCart(productId) {
       const product = state.products.find((p) => String(p.id) === String(productId))
         || FALLBACK_CATALOG.find((p) => String(p.id) === String(productId));
       if (!product) return;
 
+      const available = getProductStock(product);
+      if (available <= 0) {
+        showToast(`"${product.title}" is out of stock`);
+        return;
+      }
+
       state.orderConfirmed = null;
       const existing = state.cart.find((item) => item.id === product.id);
+      if (existing && existing.qty >= available) {
+        showToast(`Only ${available} in stock`);
+        return;
+      }
       if (existing) existing.qty += 1;
       else {
         state.cart.push({
@@ -4900,6 +4916,15 @@
     function updateCartQty(productId, delta) {
       const idx = state.cart.findIndex((i) => String(i.id) === String(productId));
       if (idx === -1) return;
+      if (delta > 0) {
+        const prod = state.products.find((p) => String(p.id) === String(productId))
+          || FALLBACK_CATALOG.find((p) => String(p.id) === String(productId));
+        const available = prod ? getProductStock(prod) : Infinity;
+        if (state.cart[idx].qty + delta > available) {
+          showToast(available <= 0 ? "Out of stock" : `Only ${available} in stock`);
+          return;
+        }
+      }
       state.cart[idx].qty += delta;
       if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
       writeStorage("okapea_cart", state.cart);
@@ -5698,9 +5723,18 @@
 
     function clearPreviousUserSessionData() {
       state.addresses = [];
+      state.cart = [];
+      state.orders = [];
       state.selectedAddressId = null;
       state.checkoutNewAddressMode = false;
+      state.showAddressForm = false;
+      state.editingAddressId = null;
+      state.orderConfirmed = null;
       writeStorage("okapea_addresses", []);
+      writeStorage("okapea_cart", []);
+      writeStorage("okapea_orders", []);
+      if (typeof updateCartBadges === "function") updateCartBadges();
+      if (typeof renderProducts === "function" && state.products && state.products.length) renderProducts();
     }
 
     function logoutUser() {
